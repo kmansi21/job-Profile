@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Profile | Jobseeker</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+  body {
+    background: linear-gradient(135deg, #e6f4ff, #ffffff);
+    font-family: "Poppins", sans-serif;
+  }
+
+  .profile-container {
+    max-width: 900px;
+    margin: 50px auto;
+    background: #fff;
+    border-radius: 16px;
+    padding: 40px 50px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+  }
+
+  h3 {
+    text-align: center;
+    font-weight: 700;
+    color: #0a3d62;
+    margin-bottom: 10px;
+  }
+
+  p.subtitle {
+    text-align: center;
+    color: #6c757d;
+    margin-bottom: 30px;
+    font-size: 15px;
+  }
+
+  .section-header {
+    font-weight: 600;
+    color: #0a3d62;
+    margin-top: 25px;
+    border-left: 4px solid #0a3d62;
+    padding-left: 10px;
+    font-size: 17px;
+  }
+
+  .info-box {
+    background: #f8fbff;
+    border-radius: 12px;
+    padding: 18px;
+    border: 1px solid #dfe9f5;
+    margin-bottom: 12px;
+  }
+
+  .info-label {
+    font-weight: 600;
+    color: #333;
+  }
+
+  .badge {
+    background-color: #0a3d62 !important;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    margin-bottom: 5px;
+  }
+
+  .btn-submit {
+    background-color: #0a3d62;
+    color: white;
+    font-weight: 600;
+    border-radius: 10px;
+    padding: 10px;
+    transition: 0.3s ease;
+    text-decoration:none;
+  }
+
+  .btn-submit:hover {
+    background-color: #09508f;
+    color: white;
+  }
+
+  .btn-back {
+    border-radius: 10px;
+    font-weight: 500;
+  }
+</style>
+
+</head>
+<body>
+
+<div class="profile-container">
+
+    <h3>My Profile</h3>
+    <p class="subtitle">Your saved professional details</p>
+
+
+    <!-- PERSONAL DETAILS -->
+    <div class="section-header">Personal Details</div>
+    <div class="info-box">
+        <p><span class="info-label">Name:</span> {{ profile.name }}</p>
+        <p><span class="info-label">Age:</span> {{ profile.age }}</p>
+        <p><span class="info-label">Gender:</span> {{ profile.gender }}</p>
+        <p><span class="info-label">City:</span> {{ profile.city }}</p>
+        <p><span class="info-label">Mobile:</span> {{ profile.mobile }}</p>
+        <p><span class="info-label">Email:</span> {{ profile.emailid }}</p>
+    </div>
+
+
+    <!-- SKILLS & EXPERIENCE -->
+    <div class="section-header">Skills & Experience</div>
+    <div class="info-box">
+        <p><span class="info-label">Qualification:</span> {{ profile.qualification }}</p>
+        <p><span class="info-label">Experience:</span> {{ profile.experience }} Years</p>
+    </div>
+
+
+    <!-- PROGRAMMING LANGUAGES -->
+    {% if profile.languages %}
+    <div class="section-header">Programming Languages</div>
+    <div class="info-box">
+        {% for skill in profile.languages %}
+        <span class="badge">{{ skill }}</span>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+
+    <!-- DATABASES -->
+    {% if profile.databases %}
+    <div class="section-header">Databases</div>
+    <div class="info-box">
+        {% for db in profile.databases %}
+        <span class="badge">{{ db }}</span>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+
+    <!-- FRAMEWORKS -->
+    {% if profile.frameworks %}
+    <div class="section-header">Frameworks</div>
+    <div class="info-box">
+        {% for fw in profile.frameworks %}
+        <span class="badge">{{ fw }}</span>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+
+    <!-- CLOUD -->
+    {% if profile.cloud %}
+    <div class="section-header">Cloud Platforms</div>
+    <div class="info-box">
+        {% for cloud in profile.cloud %}
+        <span class="badge">{{ cloud }}</span>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+
+    <!-- AI MODELS -->
+    {% if profile.ai_models %}
+    <div class="section-header">AI Tools / Models</div>
+    <div class="info-box">
+        {% for ai in profile.ai_models %}
+        <span class="badge">{{ ai }}</span>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+<!-- ADDITIONAL INFORMATION -->
+{% if profile.other_skills %}
+<div class="section-header">Additional Information</div>
+<div class="info-box">
+    <p style="color: #333; font-weight: 500;" class="mb-0">{{ profile.other_skills }}</p>
+</div>
+{% endif %}
+
+
+
+<a href="/modifyprofile/" class="btn btn-submit w-100 mb-3">Edit Profile</a>
+
+    <div class="text-center">
+        <a href="/seekerDashboard/" class="btn btn-secondary btn-back px-4">Back to Dashboard</a>
+    </div>
+
+</div>
+
+</body>
+</html>

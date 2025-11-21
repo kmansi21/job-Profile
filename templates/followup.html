@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Recruiter Follow-Up</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: #eef7ff;
+      padding-top: 70px;
+    }
+
+    .navbar {
+      background-color: #0a3d62;
+      padding: 14px 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .btn-save {
+      background: #0a3d62;
+      color: white;
+      border-radius: 6px;
+      padding: 6px 12px;
+      border: none;
+      transition: 0.2s;
+    }
+
+    .btn-save:hover {
+      background: #09508f;
+      transform: scale(1.03);
+    }
+
+    .badge-status {
+      font-size: 0.85rem;
+      padding: 6px 10px;
+      border-radius: 8px;
+    }
+    
+    footer {
+      background: #0a2a43;
+      color: white;
+      text-align: center;
+      padding: 12px;
+      margin-top: auto;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-dark fixed-top">
+    <span class="navbar-brand fw-semibold">Follow-Up</span>
+    <a href="/recruiterDashboard/" class="btn btn-light">Dashboard</a>
+  </nav>
+
+  <div class="container mt-4">
+    <h3 class="text-center fw-bold text-primary mb-4">Candidate Follow-Up</h3>
+
+    <table class="table table-bordered table-hover bg-white">
+      <thead class="table-dark">
+        <tr>
+          <th>#</th>
+          <th>Name</th>
+          <th>City</th>
+          <th>Experience</th>
+          <th>Skills</th>
+          <th>Company</th>
+          <th>Role</th>
+          <th>Location</th>
+          <th>Status</th>
+          <th>Save</th>
+          <th>Current</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        {% for s in seekers %}
+        <tr>
+          <td>{{ forloop.counter }}</td>
+          <td>{{ s.name }}</td>
+          <td>{{ s.city }}</td>
+          <td>{{ s.experience }} yrs</td>
+          <td>{{ s.skills }}</td>
+
+          <form method="post" action="/addfollowup/">
+          {% csrf_token %}
+
+          <input type="hidden" name="userid" value="{{ s.userid }}">
+
+          <!-- COMPANY -->
+          <td style="width:150px;">
+            <input type="text" name="company" class="form-control form-control-sm"
+                   placeholder="Company" required>
+          </td>
+
+          <!-- ROLE -->
+          <td style="width:150px;">
+            <input type="text" name="role" class="form-control form-control-sm"
+                   placeholder="Role" required>
+          </td>
+
+          <!-- LOCATION -->
+          <td style="width:150px;">
+            <input type="text" name="location" class="form-control form-control-sm"
+                   placeholder="Location" required>
+          </td>
+
+          <!-- STATUS -->
+          <td style="width:150px;">
+            <select name="status" class="form-select form-select-sm" required>
+              <option value="">Select</option>
+              <option value="Contacted">Contacted</option>
+              <option value="Shortlisted">Shortlisted</option>
+              <option value="Rejected">Rejected</option>
+              <option value="Waiting">Waiting</option>
+            </select>
+          </td>
+
+          <!-- SAVE BUTTON -->
+          <td>
+            <button class="btn-save w-100">Save</button>
+          </td>
+          </form>
+
+          <!-- CURRENT STATUS BADGE -->
+          <td>
+            {% if s.followup_status == "Contacted" %}
+              <span class="badge bg-primary badge-status">Contacted</span>
+            {% elif s.followup_status == "Shortlisted" %}
+              <span class="badge bg-success badge-status">Shortlisted</span>
+            {% elif s.followup_status == "Rejected" %}
+              <span class="badge bg-danger badge-status">Rejected</span>
+            {% elif s.followup_status == "Waiting" %}
+              <span class="badge bg-warning text-dark badge-status">Waiting</span>
+            {% else %}
+              <span class="badge bg-secondary badge-status">Not Updated</span>
+            {% endif %}
+          </td>
+
+        </tr>
+        {% endfor %}
+      </tbody>
+
+    </table>
+  </div>
+
+ <footer>© 2025 Job Portal | All Rights Reserved.</footer>
+
+</body>
+</html>

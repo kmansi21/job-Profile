@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jobseeker Dashboard | Job Profile Manager</title>
+
+  <!-- Bootstrap & Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #e6f4ff, #ffffff);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding-top: 65px; /* ✅ reduced spacing below navbar */
+    }
+
+    /* NAVBAR */
+    .navbar-custom {
+      background: #0a3d62;
+      height: 60px; /* ✅ smaller navbar height */
+    }
+
+    .navbar-brand {
+      font-size: 22px;
+      font-weight: 600;
+    }
+
+    /* DASHBOARD */
+    .dashboard-container {
+      max-width: 1250px;
+      margin: auto;
+      padding-top: 20px;  /* ✅ reduced top space */
+    }
+
+    .card-option {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 35px 20px;
+      text-align: center;
+      width: 270px;     /* ✅ card width increased */
+      height: 230px;    /* ✅ slightly taller */
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      transition: 0.3s ease;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+      cursor: pointer;
+    }
+
+    .card-option i {
+      font-size: 48px;
+      color: #0a3d62;
+      margin-bottom: 18px;
+    }
+
+    .card-option h4 {
+      font-weight: 600;
+      color: #0a3d62;
+      font-size: 18px;
+      margin-bottom: 6px;
+    }
+
+    .card-option p {
+      color: #555;
+      font-size: 14px;
+    }
+
+    /* Hover effect */
+    .card-option:hover {
+      background: linear-gradient(135deg, #0a3d62, #2476b5);
+      transform: translateY(-8px);
+      box-shadow: 0 10px 28px rgba(0,0,0,0.22);
+    }
+
+    .card-option:hover i,
+    .card-option:hover h4,
+    .card-option:hover p {
+      color: white !important;
+    }
+
+    footer {
+      background: #0a2a43;
+      color: white;
+      text-align: center;
+      padding: 12px;
+      margin-top: auto;
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-dark navbar-custom fixed-top">
+  <div class="container d-flex justify-content-between align-items-center">
+    <a class="navbar-brand text-white">Jobseeker Dashboard</a>
+
+    <div class="d-flex align-items-center gap-3">
+      <span class="text-white fw-semibold" id="recruiterName">Welcome, {{ userid }}👋</span>
+      <a href="/logout/" class="btn btn-light">Logout</a>
+    </div>
+  </div>
+</nav>
+
+<!-- DASHBOARD CONTENT -->
+<div class="dashboard-container">
+
+  <div class="text-center mb-4">
+    <h3 class="fw-bold text-dark">Manage Your Job Profiles</h3>
+    <p class="text-secondary">Add, edit, view or remove your job profiles</p>
+  </div>
+
+
+  <div class="row justify-content-center g-4">
+
+    <div class="col-auto">
+      <a href="/newprofile/" style="text-decoration:none; color:inherit;">
+        <div class="card-option">
+          <i class="bi bi-file-earmark-plus-fill"></i>
+          <h4>Add Job Profile</h4>
+          <p>Create a new job profile</p>
+        </div>
+      </a>
+    </div>
+
+    <div class="col-auto">
+      <a href="/modifyprofile/" style="text-decoration:none; color:inherit;">
+        <div class="card-option">
+          <i class="bi bi-pencil-square"></i>
+          <h4>Modify Profile</h4>
+          <p>Edit your existing profile</p>
+        </div>
+      </a>
+    </div>
+
+    <div class="col-auto">
+      <a href="/deleteprofile/" style="text-decoration:none; color:inherit;">
+        <div class="card-option">
+          <i class="bi bi-trash3-fill"></i>
+          <h4>Delete Profile</h4>
+          <p>Remove permanently from system</p>
+        </div>
+      </a>
+    </div>
+
+    <div class="col-auto">
+      <a href="/displayprofile/" style="text-decoration:none; color:inherit;">
+        <div class="card-option">
+          <i class="bi bi-person-badge-fill"></i>
+          <h4>Display Profile</h4>
+          <p>See your profile details</p>
+        </div>
+      </a>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  © 2025 Job Portal | All Rights Reserved.
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
